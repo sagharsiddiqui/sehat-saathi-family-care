@@ -1,0 +1,51 @@
+2026-12-19 21:38:04,162 | INFO     | sehat_saathi.agents.prescription | Prescription #1 verified for patient #1
+2026-12-19 21:38:04,495 | ERROR    | sehat_saathi.agents.coordinator | Coordinator missing field 'schedule_id' for action voice_text
+2026-12-19 21:38:15,622 | INFO     | sehat_saathi.services.notification | Email alert delivered to fa**@example.com
+2026-12-19 21:38:18,444 | INFO     | sehat_saathi.agents.prescription | Prescription #1 verified for patient #1
+2026-12-19 21:38:28,844 | WARNING  | sehat_saathi.agents.translation | LLM translation dropped exact name/dosage; using deterministic fallback.
+2026-12-19 21:39:03,265 | INFO     | sehat_saathi.agents.prescription | Prescription #1 verified for patient #1
+2026-12-19 21:39:03,652 | INFO     | sehat_saathi.services.notification | SMTP not configured; email logged locally for e2***@example.com | subject=[Sehat Saathi AI] UNCONFIRMED Dose: Metformin 500 mg
+2026-12-19 21:39:15,012 | INFO     | sehat_saathi.services.notification | Email alert delivered to fa**@example.com
+2026-12-19 21:39:17,841 | INFO     | sehat_saathi.agents.prescription | Prescription #1 verified for patient #1
+2026-12-19 21:39:27,283 | WARNING  | sehat_saathi.agents.translation | LLM translation dropped exact name/dosage; using deterministic fallback.
+2026-12-19 22:09:54,091 | INFO     | sehat_saathi.agents.prescription | Prescription #1 verified for patient #1
+2026-12-19 22:09:54,365 | INFO     | sehat_saathi.services.notification | SMTP not configured; email logged locally for e2***@example.com | subject=[Sehat Saathi AI] UNCONFIRMED Dose: Metformin 500 mg
+2026-12-19 22:10:05,312 | INFO     | sehat_saathi.services.notification | Email alert delivered to fa**@example.com
+2026-12-19 22:10:07,179 | INFO     | sehat_saathi.agents.prescription | Prescription #1 verified for patient #1
+2026-12-19 22:10:15,882 | WARNING  | sehat_saathi.agents.translation | LLM translation dropped exact name/dosage; using deterministic fallback.
+2026-12-19 22:25:35,109 | INFO     | sehat_saathi.services.scheduler | APScheduler background scheduler started.
+2026-12-19 22:26:06,521 | INFO     | sehat_saathi.agents.prescription | Prescription #1 verified for patient #1
+2026-12-19 22:26:06,802 | INFO     | sehat_saathi.services.notification | SMTP not configured; email logged locally for e2***@example.com | subject=[Sehat Saathi AI] UNCONFIRMED Dose: Metformin 500 mg
+2026-12-19 22:26:16,868 | INFO     | sehat_saathi.services.notification | Email alert delivered to fa**@example.com
+2026-12-19 22:26:18,767 | INFO     | sehat_saathi.agents.prescription | Prescription #1 verified for patient #1
+2026-12-19 22:26:26,896 | WARNING  | sehat_saathi.agents.translation | LLM translation dropped exact name/dosage; using deterministic fallback.
+2026-12-20 11:44:08,544 | INFO     | sehat_saathi.agents.prescription | Prescription #1 verified for patient #1
+2026-12-20 11:44:08,908 | INFO     | sehat_saathi.services.notification | SMTP not configured; email logged locally for e2***@example.com | subject=[Sehat Saathi AI] UNCONFIRMED Dose: Metformin 500 mg
+2026-12-20 11:44:22,684 | INFO     | sehat_saathi.services.notification | Email alert delivered to fa**@example.com
+2026-12-20 11:44:24,443 | INFO     | sehat_saathi.services.notification | Email alert delivered to fa**@example.com
+2026-12-20 11:44:26,640 | INFO     | sehat_saathi.agents.prescription | Prescription #1 verified for patient #1
+2026-12-20 11:44:35,678 | WARNING  | sehat_saathi.agents.translation | LLM translation dropped exact name/dosage; using deterministic fallback.
+2026-12-20 11:46:46,067 | INFO     | sehat_saathi.services.scheduler | APScheduler background scheduler started.
+2026-12-20 11:47:46,105 | INFO     | sehat_saathi.services.notification | SMTP not configured; email logged locally for fa****@example.com | subject=[Sehat Saathi AI] UNCONFIRMED Dose: Metformin 500 mg
+2026-12-20 11:47:46,223 | INFO     | sehat_saathi.services.notification | SMTP not configured; email logged locally for fa****@example.com | subject=[Sehat Saathi AI] UNCONFIRMED Dose: Amlodipine 5 mg
+2026-12-20 11:52:06,716 | INFO     | sehat_saathi.agents.prescription | Prescription #1 verified for patient #1
+2026-12-20 11:52:07,090 | INFO     | sehat_saathi.services.notification | SMTP not configured; email logged locally for e2***@example.com | subject=[Sehat Saathi AI] UNCONFIRMED Dose: Metformin 500 mg
+2026-12-20 11:52:23,407 | INFO     | sehat_saathi.services.notification | Email alert delivered to fa**@example.com
+2026-12-20 11:52:25,101 | INFO     | sehat_saathi.services.notification | Email alert delivered to fa**@example.com
+2026-12-20 11:52:27,307 | INFO     | sehat_saathi.agents.prescription | Prescription #1 verified for patient #1
+2026-12-20 11:52:37,658 | WARNING  | sehat_saathi.agents.translation | LLM translation dropped exact name/dosage; using deterministic fallback.
+2026-12-20 11:52:55,166 | INFO     | sehat_saathi.services.scheduler | APScheduler background scheduler started.
+2026-12-20 12:45:00,400 | INFO     | sehat_saathi.services.notification | Email alert delivered to mu*****@gmail.com
+2026-12-20 13:22:07,303 | INFO     | sehat_saathi.services.notification | Email alert delivered to mu*****@gmail.com
+2026-12-20 13:29:19,115 | INFO     | sehat_saathi.agents.prescription | Prescription #1 verified for patient #1
+2026-12-20 13:29:19,135 | INFO     | sehat_saathi.services.notification | SMTP not configured; email logged locally for e2***@example.com | subject=[Sehat Saathi AI] UNCONFIRMED Dose: Metformin 500 mg
+2026-12-20 13:29:21,404 | INFO     | sehat_saathi.services.notification | Email alert delivered to fa**@example.com
+2026-12-20 13:29:21,763 | INFO     | sehat_saathi.services.notification | Email alert delivered to fa**@example.com
+2026-12-20 13:29:21,988 | INFO     | sehat_saathi.agents.prescription | Prescription #1 verified for patient #1
+2026-12-20 13:29:23,032 | WARNING  | sehat_saathi.agents.translation | LLM translation dropped exact name/dosage; using deterministic fallback.
+2026-12-20 16:38:54,893 | INFO     | sehat_saathi.agents.prescription | Prescription #1 verified for patient #1
+2026-12-20 16:38:54,908 | INFO     | sehat_saathi.services.notification | SMTP not configured; email logged locally for e2***@example.com | subject=[Sehat Saathi AI] UNCONFIRMED Dose: Metformin 500 mg
+2026-12-20 16:38:57,263 | INFO     | sehat_saathi.services.notification | Email alert delivered to fa**@example.com
+2026-12-20 16:38:57,582 | INFO     | sehat_saathi.services.notification | Email alert delivered to fa**@example.com
+2026-12-20 16:38:57,810 | INFO     | sehat_saathi.agents.prescription | Prescription #1 verified for patient #1
+2026-12-20 16:38:58,840 | WARNING  | sehat_saathi.agents.translation | LLM translation dropped exact name/dosage; using deterministic fallback.
