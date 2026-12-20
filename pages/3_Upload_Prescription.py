@@ -63,31 +63,48 @@ with col_upload:
 with col_text:
     doctor_name = st.text_input("Doctor Name (optional)", placeholder="Dr. ...")
     rx_date = st.text_input("Prescription Date (optional, YYYY-MM-DD)", placeholder="2026-12-19")
+    if st.button("🧪 Load Sample Prescription (Demo)", width="stretch"):
+        st.session_state["manual_rx_text"] = (
+            "Demo sample prescription (not a real prescription)\n"
+            "1. Metformin 500 mg - Twice daily after meal\n"
+            "2. Amlodipine 5 mg - Once daily morning\n"
+            "3. Cetirizine 10 mg - Once at night"
+        )
+        st.rerun()
     manual_raw_text = st.text_area(
         "Optional: Paste/Type Prescription Text (fallback if OCR unavailable or unclear)",
         height=170,
+        key="manual_rx_text",
         placeholder="Example:\n1. Metformin 500 mg - Twice daily after meal\n2. Amlodipine 5 mg - Once daily morning",
     )
+    st.caption("No image? Typed/pasted text alone also works — just press Extract below.")
 
 if st.button("Extract Candidate Medicines", type="primary", width="stretch"):
-    if uploaded_file is None:
-        st.error("Please upload a prescription image first.")
+    if uploaded_file is None and not manual_raw_text.strip():
+        st.error("Please upload a prescription image, paste/type the prescription text, or load the sample prescription first.")
     else:
-        content = uploaded_file.getvalue()
-        ok_file, file_err = validate_uploaded_image(uploaded_file.name, content)
         ok_date, date_or_err = (True, "") if not rx_date.strip() else validate_date_iso(rx_date)
-        if not ok_file:
+        safe_name, save_path, file_err = "manual_text_entry", "", ""
+        if uploaded_file is not None:
+            content = uploaded_file.getvalue()
+            ok_file, file_err = validate_uploaded_image(uploaded_file.name, content)
+            if ok_file:
+                upload_dir = get_upload_dir()
+                safe_name = generate_safe_filename(uploaded_file.name, ALLOWED_IMAGE_EXTENSIONS)
+                save_path = upload_dir / safe_name
+                if not is_safe_path(upload_dir, save_path):
+                    st.error("Invalid upload path detected.")
+                    st.stop()
+                save_path.write_bytes(content)
+            elif manual_raw_text.strip():
+                # Bad image but typed text exists: fall back to text, warn only.
+                st.warning(f"Image ignored ({file_err}). Using typed prescription text instead.")
+                safe_name, save_path, file_err = "manual_text_entry", "", ""
+        if file_err:
             st.error(file_err)
         elif not ok_date:
             st.error(date_or_err)
         else:
-            upload_dir = get_upload_dir()
-            safe_name = generate_safe_filename(uploaded_file.name, ALLOWED_IMAGE_EXTENSIONS)
-            save_path = upload_dir / safe_name
-            if not is_safe_path(upload_dir, save_path):
-                st.error("Invalid upload path detected.")
-                st.stop()
-            save_path.write_bytes(content)
 
             with st.spinner("Processing prescription with Agent 1..."):
                 result = coordinator.handle_request(

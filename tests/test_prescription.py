@@ -122,6 +122,29 @@ class TestPrescriptionAgent(unittest.TestCase):
         self.assertFalse(validate_date_iso("19-12-2026")[0])
         self.assertFalse(validate_date_iso("not-a-date")[0])
 
+    def test_manual_text_without_image_extracts(self) -> None:
+        res = self.agent.process_prescription(
+            patient_id=self.patient_id,
+            manual_raw_text="Metformin 500 mg - Twice daily after meal; Amlodipine 5 mg - Once daily morning",
+        )
+        self.assertTrue(res["ok"])
+        self.assertEqual(res["ocr_engine"], "manual_text")
+        self.assertEqual(res["status"], "pending_verification")
+        names = [c["name"] for c in res["candidates"]]
+        self.assertEqual(names, ["Metformin", "Amlodipine"])
+        self.mock_ocr.extract_text.assert_not_called()
+
+    def test_sample_prescription_text_extracts_three(self) -> None:
+        sample = (
+            "Demo sample prescription (not a real prescription)\n"
+            "1. Metformin 500 mg - Twice daily after meal\n"
+            "2. Amlodipine 5 mg - Once daily morning\n"
+            "3. Cetirizine 10 mg - Once at night"
+        )
+        res = self.agent.process_prescription(patient_id=self.patient_id, manual_raw_text=sample)
+        self.assertTrue(res["ok"])
+        self.assertEqual([c["name"] for c in res["candidates"]],
+                         ["Metformin", "Amlodipine", "Cetirizine"])
 
 if __name__ == "__main__":
     unittest.main()

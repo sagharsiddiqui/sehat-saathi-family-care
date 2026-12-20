@@ -22,10 +22,13 @@ class NotificationService:
         self.smtp_host = get_env("SMTP_HOST", "smtp.gmail.com")
         self.smtp_port = int(get_env("SMTP_PORT", "587") or 587)
         self.smtp_use_tls = get_env("SMTP_USE_TLS", "true").lower() in {"1", "true", "yes"}
-        self.smtp_username = get_env("SMTP_USERNAME")
+        self.smtp_username = get_env("SMTP_USERNAME") or get_env("SMTP_USER")
         self.smtp_password = get_env("SMTP_PASSWORD")
-        self.from_email = get_env("SMTP_FROM_EMAIL") or self.smtp_username
+        self.from_email = get_env("SMTP_FROM_EMAIL") or get_env("SMTP_FROM") or self.smtp_username
         self.from_name = get_env("SMTP_FROM_NAME", "Sehat Saathi AI")
+        if not self.smtp_enabled and get_env("SMTP_ENABLED", "").lower() not in {"0", "false", "no"}:
+            # Secrets entered with credentials but no SMTP_ENABLED flag still send.
+            self.smtp_enabled = bool(self.smtp_username and self.smtp_password)
 
     def is_smtp_configured(self) -> bool:
         """Return True when SMTP email sending is enabled and has credentials."""

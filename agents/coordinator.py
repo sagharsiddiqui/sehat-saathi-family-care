@@ -93,8 +93,8 @@ class MainCoordinator:
             if action == "process_prescription":
                 return self.prescription_agent.process_prescription(
                     patient_id=int(data["patient_id"]),
-                    image_filename=data["image_filename"],
-                    image_path=Path(data["image_path"]),
+                    image_filename=data.get("image_filename", ""),
+                    image_path=data.get("image_path", ""),
                     manual_raw_text=data.get("manual_raw_text", ""),
                     doctor_name=data.get("doctor_name", ""),
                     prescription_date=data.get("prescription_date", ""),

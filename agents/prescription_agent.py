@@ -54,17 +54,24 @@ class PrescriptionProcessingAgent:
     def process_prescription(
         self,
         patient_id: int,
-        image_filename: str,
-        image_path: str | Path,
+        image_filename: str = "",
+        image_path: str | Path = "",
         manual_raw_text: str = "",
         doctor_name: str = "",
         prescription_date: str = "",
     ) -> Dict[str, Any]:
         """Run OCR (or use pasted raw text), extract candidate medicines, save as pending."""
-        ocr_result = self.ocr_service.extract_text(image_path)
-        combined_text = (manual_raw_text or "").strip() or ocr_result.get("text", "").strip()
-        engine_used = "manual_text" if manual_raw_text.strip() else ocr_result.get("engine", "none")
-        base_confidence = 80.0 if manual_raw_text.strip() else float(ocr_result.get("confidence", 0.0))
+        manual_text = (manual_raw_text or "").strip()
+        has_image = bool(str(image_path or "").strip()) and Path(image_path).exists()
+        if manual_text or not has_image:
+            # Manual/sample text fallback works with NO image and no OCR call.
+            ocr_result = {"text": "", "confidence": 0.0, "engine": "none",
+                          "low_confidence_words": [], "warning": ""}
+        else:
+            ocr_result = self.ocr_service.extract_text(image_path)
+        combined_text = manual_text or ocr_result.get("text", "").strip()
+        engine_used = "manual_text" if manual_text else ocr_result.get("engine", "none")
+        base_confidence = 80.0 if manual_text else float(ocr_result.get("confidence", 0.0))
 
         candidates = self.extract_candidates_from_text(
             raw_text=combined_text,
@@ -75,7 +82,7 @@ class PrescriptionProcessingAgent:
         # Always save prescription as pending_verification (NEVER auto-verified)
         rx_id = self.db.create_prescription(
             patient_id=patient_id,
-            image_filename=image_filename,
+            image_filename=image_filename or "manual_text_entry",
             image_path=str(image_path),
             raw_ocr_text=combined_text,
             ocr_engine=engine_used,
@@ -104,7 +111,7 @@ class PrescriptionProcessingAgent:
             saved_medicines.append(cand)
 
         warnings: List[str] = []
-        if ocr_result.get("warning") and not manual_raw_text.strip():
+        if ocr_result.get("warning") and not manual_text:
             warnings.append(ocr_result["warning"])
         if not saved_medicines:
             warnings.append(
@@ -211,7 +218,7 @@ class PrescriptionProcessingAgent:
         )
         candidates: List[Dict[str, Any]] = []
 
-        for raw_line in raw_text.splitlines():
+        for raw_line in raw_text.replace(";", "\n").splitlines():
             line = raw_line.strip()
             if len(line) < 3:
                 continue

@@ -30,6 +30,26 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
+def _send_test_email(to_email: str) -> None:
+    """Send a clearly-labelled test alert email and report the real delivery status."""
+    res = coordinator.notifications.send_email(
+        to_email,
+        "Sehat Saathi AI — Test Family Alert Email",
+        "Assalamualaikum!\n\nThis is a TEST email from Sehat Saathi AI to confirm "
+        "family alert delivery is working. No medicine dose is missed.\n\n"
+        "Ye sirf test email hai — koi dawa miss nahi hui.\n\n— Sehat Saathi AI",
+    )
+    status = res.get("delivery_status")
+    if status == "sent":
+        st.success(f"✅ Test email sent to {to_email}. Please check the inbox (and spam folder).")
+    elif status == "logged_only":
+        st.warning(
+            "SMTP is not configured, so no real email was sent — the alert was only logged in-app. "
+            "Add SMTP_HOST / SMTP_PORT / SMTP_USER / SMTP_PASSWORD / SMTP_FROM in Streamlit Secrets."
+        )
+    else:
+        st.error(f"Test email failed: {res.get('error', 'unknown SMTP error')}")
+
 st.info(
     "**Important Interpretation:** Missing confirmations are labelled **UNCONFIRMED**. "
     "UNCONFIRMED does **not** automatically prove that the patient did not take their medicine."
@@ -48,6 +68,11 @@ if user["role"] == "patient":
             )
     else:
         st.warning("No family members authorized yet. Add one in Settings.")
+
+    if family_list and st.button("✉️ Send Test Alert Email to Family", width="stretch"):
+        for fm in family_list:
+            if fm.get("receive_alerts"):
+                _send_test_email(fm["family_email"])
 
     if st.button("Scan Overdue Unconfirmed Doses Now", type="primary"):
         res = coordinator.handle_request("check_overdue_alerts", {"patient_id": patient_id})
@@ -87,6 +112,9 @@ selected_patient_id = st.selectbox(
     options=list(p_map.keys()),
     format_func=lambda k: p_map[k],
 )
+
+if st.button("✉️ Send Test Alert Email to Me", width="stretch"):
+    _send_test_email(user["email"])
 
 if st.button("Check for Overdue UNCONFIRMED Doses", type="primary"):
     res = coordinator.handle_request("check_overdue_alerts", {"patient_id": selected_patient_id})
