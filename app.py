@@ -118,4 +118,10 @@ with st.expander("Service Details & Demo Accounts (Synthetic Data Only)"):
         """
     )
 
+st.divider()
+st.caption(
+    "Built by Saghar Siddique (Leader), Muskan Zahid, Farhan Murtaza & Saif Ullah "
+    "— Pak Angels Mid Hackathon — Generative & Agentic AI Training, Cohort 12."
+)
+
 render_disclaimer_footer()

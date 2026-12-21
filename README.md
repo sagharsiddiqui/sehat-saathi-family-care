@@ -279,15 +279,17 @@ git push -u origin main
 
 ---
 
-## Five-Member Team Module Ownership
+## Team Module Ownership
+
+Built by **Saghar Siddique (Leader)**, **Muskan Zahid**, **Farhan Murtaza**, and **Saif Ullah** — Pak Angels Mid Hackathon — Generative & Agentic AI Training, Cohort 12.
 
 | Member | Module Scope | Primary Files |
 |---|---|---|
-| **Member 1** – Lead & Integration | Main app, UI, Coordinator, Docs, Deployment | `app.py`, `utils/ui.py`, `agents/coordinator.py`, `README.md` |
-| **Member 2** – Prescription & Translation | OCR, Extraction, Verification, Urdu Translation | `agents/prescription_agent.py`, `agents/translation_agent.py`, `services/ocr_service.py`, `pages/3_Upload_Prescription.py` |
-| **Member 3** – Voice & Reminders | Voice Assistant, STT/TTS, Reminder Scheduling | `agents/voice_assistant_agent.py`, `agents/reminder_agent.py`, `services/speech_service.py`, `services/tts_service.py`, `services/scheduler_service.py`, `pages/4_Medicine_Schedule.py`, `pages/5_Voice_Assistant.py` |
-| **Member 4** – Database & Safety | SQLite Schema, CRUD, Drug Safety Checks | `database/*`, `agents/medicine_safety_agent.py`, `services/medicine_database_service.py` |
-| **Member 5** – Family Alerts & Reports | Caregiver Alerts, Notifications, Adherence Reports | `agents/family_alert_agent.py`, `agents/health_monitoring_agent.py`, `services/notification_service.py`, `pages/6_Family_Dashboard.py`, `pages/7_Health_Reports.py` |
+| **Saghar Siddique (Leader)** – Lead & Integration | Main app, UI, Coordinator, Docs, Deployment | `app.py`, `utils/ui.py`, `agents/coordinator.py`, `README.md` |
+| **Muskan Zahid** – Prescription & Translation | OCR, Extraction, Verification, Urdu Translation | `agents/prescription_agent.py`, `agents/translation_agent.py`, `services/ocr_service.py`, `pages/3_Upload_Prescription.py` |
+| **Farhan Murtaza** – Voice & Reminders | Voice Assistant, STT/TTS, Reminder Scheduling | `agents/voice_assistant_agent.py`, `agents/reminder_agent.py`, `services/speech_service.py`, `services/tts_service.py`, `services/scheduler_service.py`, `pages/4_Medicine_Schedule.py`, `pages/5_Voice_Assistant.py` |
+| **Saif Ullah** – Family Alerts & Reports | Caregiver Alerts, Notifications, Adherence Reports | `agents/family_alert_agent.py`, `agents/health_monitoring_agent.py`, `services/notification_service.py`, `pages/6_Family_Dashboard.py`, `pages/7_Health_Reports.py` |
+| **Whole Team** – Database & Safety | SQLite Schema, CRUD, Drug Safety Checks | `database/*`, `agents/medicine_safety_agent.py`, `services/medicine_database_service.py` |
 
 ## Deploy (Streamlit Community Cloud) — Groq Vision fix
 Prescription OCR now uses Groq vision `qwen/qwen3.8-27b` (no Tesseract binary needed).
